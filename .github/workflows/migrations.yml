@@ -79,7 +79,7 @@ jobs:
           python scripts/check_drift.py --database-url "$DATABASE_URL" --write --output fresh.json
       - name: Upgrade from the previous release
         run: |
-          psql "$DATABASE_URL" -c "CREATE DATABASE upgrade"
+          psql "$DATABASE_URL" -c "CREATE DATABASE upgraded"
           python scripts/migrate.py --database-url "$UPGRADED_URL" --through 002
           python scripts/migrate.py --database-url "$UPGRADED_URL"
           python scripts/check_drift.py --database-url "$UPGRADED_URL" --write --output upgraded.json
