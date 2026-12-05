@@ -39,7 +39,7 @@ jobs:
           set -o pipefail
           python scripts/migrate.py --database-url "$DATABASE_URL" | tee migration.log
       - name: Re-apply must be a no-op
-        run: python scripts/migrate.py --datebase-url "$DATABASE_URL"
+        run: python scripts/migrate.py --database-url "$DATABASE_URL"
       - name: Check the schema against the expected one
         run: python scripts/check_drift.py --database-url "$DATABASE_URL"
       - run: pytest -q
